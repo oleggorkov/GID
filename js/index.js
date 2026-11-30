@@ -97,3 +97,24 @@ $(document).ready(function() {
     })();
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+    const titles = document.querySelectorAll('.scroll-title');
+
+    if (!('IntersectionObserver' in window)) {
+        titles.forEach(title => title.classList.add('is-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    titles.forEach(title => observer.observe(title));
+});
