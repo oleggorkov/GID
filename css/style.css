@@ -6891,33 +6891,51 @@ body .modal-game .modal-content {
   }
 }
 
-/* Анимация заголовков при прокрутке */
-.scroll-title {
+/* Базовое состояние */
+.scroll-title-ready {
   opacity: 0;
-  -webkit-transform: translateX(-100px);
-  -ms-transform: translateX(-100px);
-  transform: translateX(-100px);
-  -webkit-transition: opacity 0.8s ease, -webkit-transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  transition: opacity 0.8s ease, -webkit-transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  -o-transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), -webkit-transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  -webkit-transition: opacity 0.9s ease, -webkit-transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.9s ease, -webkit-transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  -o-transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), -webkit-transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   -webkit-transition-delay: 0.2s;
   -o-transition-delay: 0.2s;
   transition-delay: 0.2s;
 }
 
-.scroll-title.is-visible {
-  opacity: 1;
-  -webkit-transform: translateX(0);
-  -ms-transform: translateX(0);
-  transform: translateX(0);
+/* Появление слева */
+.scroll-title-left {
+  -webkit-transform: translateX(-150px);
+  -ms-transform: translateX(-150px);
+  transform: translateX(-150px);
 }
 
-/* Учитываем настройки пользователя */
+/* Появление справа */
+.scroll-title-right {
+  -webkit-transform: translateX(300px);
+  -ms-transform: translateX(300px);
+  transform: translateX(300px);
+}
+
+/* Простое появление */
+.scroll-title-fade {
+  -webkit-transform: translateY(0);
+  -ms-transform: translateY(0);
+  transform: translateY(0);
+}
+
+/* Видимое состояние */
+.scroll-title-ready.is-visible {
+  opacity: 1;
+  -webkit-transform: translate(0, 0);
+  -ms-transform: translate(0, 0);
+  transform: translate(0, 0);
+}
+
+/* Отключение анимации */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-title {
+  .scroll-title-ready {
     opacity: 1;
     -webkit-transform: none;
     -ms-transform: none;
