@@ -6254,7 +6254,10 @@ body .modal-game .modal-content {
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
   gap: 16px;
+  max-width: 500px;
 }
 @media (max-width: 767px) {
   .page-banner-adv {
@@ -6267,6 +6270,7 @@ body .modal-game .modal-content {
     align-items: flex-start;
     gap: 8px;
     margin-top: 16px;
+    max-width: initial;
   }
 }
 
