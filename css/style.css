@@ -6237,11 +6237,13 @@ body .modal-game .modal-content {
   font-size: 18px;
   line-height: 28px;
   font-weight: 400;
+  max-width: 450px;
 }
 @media (max-width: 767px) {
   .page-banner__desc {
     font-size: 14px;
     line-height: 18px;
+    max-width: initial;
   }
 }
 
