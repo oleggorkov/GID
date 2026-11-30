@@ -6257,7 +6257,7 @@ body .modal-game .modal-content {
   -ms-flex-wrap: wrap;
   flex-wrap: wrap;
   gap: 16px;
-  max-width: 500px;
+  max-width: 550px;
 }
 @media (max-width: 767px) {
   .page-banner-adv {
